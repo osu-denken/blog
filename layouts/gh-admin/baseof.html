@@ -1,0 +1,27 @@
+{{- /* 管理画面（hugo-gh-admin）の土台。Blogit のテーマの gh-admin/baseof.html を、電研の _default/baseof.html と同じ構造で上書きする */ -}}
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>
+  {{ partial "head.html" . }}
+  {{- /* 反映待ちの控えを消す基準。このページを作ったビルドの時刻 */}}
+  <meta name="build-time" content="{{ now.Unix }}">
+</head>
+<body>
+  {{ partial "header.html" . }}
+  <div class="container">
+    <main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        {{ partial "breadcrumb.html" . }}
+        {{ block "main" . }}{{ end }}
+      </div>
+    </main>
+    {{- if not .Params.hide.rightbar }}
+    {{ partial "sidebar.html" . }}
+    {{- end }}
+  </div>
+  {{ partial "footer.html" . }}
+  {{ partial "pending-templates.html" . }}
+  <script src="{{ "js/denken/main.js" | relURL }}"></script>
+  {{ block "scripts" . }}{{ end }}
+</body>
+</html>

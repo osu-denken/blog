@@ -39,6 +39,12 @@ function applyUserNav() {
     localStorage.removeItem("idToken");
     localStorage.removeItem("refreshToken");
     localStorage.removeItem("displayName");
+    // 「GitHubでログイン」（hugo-gh-admin）のトークンも消す
+    localStorage.removeItem("blog_token");
+    localStorage.removeItem("blog_login");
+    try {
+      sessionStorage.removeItem("gh_session_token");
+    } catch (err) {}
     window.location.reload();
   });
   loginLink.textContent = 'ログアウト';
@@ -50,8 +56,12 @@ function applyUserNav() {
 document.addEventListener('DOMContentLoaded', function() {
   applyThemeToggle();
 
-  const token = localStorage.getItem("idToken");
-  if (token) {
+  // 公式サイトのログイン（idToken）と「GitHubでログイン」（hugo-gh-admin の blog_token）のどちらでもログイン中とする
+  let ghToken = null;
+  try {
+    ghToken = sessionStorage.getItem("gh_session_token");
+  } catch (err) {}
+  if (localStorage.getItem("idToken") || localStorage.getItem("blog_token") || ghToken) {
     applyUserNav();
   }
 });
